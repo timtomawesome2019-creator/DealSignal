@@ -1,0 +1,3 @@
+ai-evaluation==1.1.0
+litellm==1.80.0
+socksio==1.0.0

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DealSignal • Sponsorship desk</title>
+  <link rel="stylesheet" href="public/desk.css">
+  <script defer src="public/engine.js"></script>
+  <script defer src="public/desk.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8 8 0 1 1 2 8"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 11l2 2 4-4"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 18V9m5 9V4m5 14v-7m5 7V6"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#173e35"/><path d="m7 24 7-14h5l-7 14zm8 0 7-14h5l-7 14zm8 0 4-8h4l-4 8z" fill="#d4fc85"/></svg>DealSignal</div>
+  <span class="headnote">Creator workspace</span><span class="fill"></span>
+  <button id="guide" class="plain">Quick guide</button>
+  <button id="new" class="primary"><svg><use href="#plus"/></svg>New offer</button>
+</div></header>
+<main class="wrap">
+  <div class="intro"><div><h1>Offer review</h1><p>Review a first introduction or check the terms of an offer.</p></div>
+    <span class="mode"><span></span>Local analysis</span></div>
+  <nav id="examples" aria-label="Fictional offers"></nav>
+  <div class="cols">
+    <section class="card input">
+      <div class="banner" id="banner">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 230 128">
+          <g fill="none" stroke="currentColor" opacity=".26" transform="rotate(-27 112 64)">
+            <rect x="17" y="8" width="210" height="115" rx="10"/><path d="M122 8v115M17 36h34v60H17m210 0h-34V36h34"/><circle cx="122" cy="66" r="24"/>
+          </g>
+          <g transform="translate(84 9) rotate(10 56 55)">
+            <path d="M38 7 55 11 72 7 95 15 112 44 91 56 85 45 85 107H25V45L19 56 -2 44 15 15Z" fill="currentColor"/>
+            <g fill="#153b32"><path d="M39 7Q55 34 71 7Q55 12 39 7Z"/><path d="M35 8Q55 40 75 8L70 6Q55 32 40 6ZM10 23l21-11-5 9-21 11zm90 0L79 12l5 9 21 11z"/>
+            <path d="M25 97 85 52v12L28 107h-3zm10 10 50-38v6l-42 32zM63 34h12v7q-1 4-6 6-5-2-6-6Z"/>
+            <path d="M35 43l4-9h4l-4 9zm6 0 4-9h4l-4 9z"/></g>
+          </g>
+        </svg></div>
+        <small id="tag">FICTIONAL OFFER</small><h2 id="name"></h2><div id="campaign"></div>
+      </div>
+      <div class="body">
+        <div class="bar role"><label for="role">Who reached out?</label>
+          <select id="role">
+            <option value="auto">Auto-detect</option>
+            <option value="agency">Agency or intermediary</option>
+            <option value="direct">Direct brand</option>
+            <option value="unknown">Not sure yet</option>
+          </select>
+        </div>
+        <div class="bar field"><label for="message"><svg><use href="#mail"/></svg>Incoming message</label><button class="plain muted" id="reset"><svg><use href="#replay"/></svg>Reset</button></div>
+        <textarea id="message" maxlength="4000" spellcheck="false" placeholder="Paste a fictional or redacted offer here…"></textarea>
+        <div id="extra" hidden>
+          <div class="bar field"><label for="reply">Follow-up message</label><button class="plain muted" id="remove">Remove</button></div>
+          <textarea id="reply" maxlength="4000" placeholder="Add new terms from the same brand…"></textarea>
+        </div>
+        <div class="bar tools"><button class="plain" id="add"><svg><use href="#plus"/></svg>Add follow-up</button><span id="count"></span></div>
+        <button id="analyze" class="primary wide">Analyze offer <svg><use href="#arrow"/></svg></button>
+        <p class="micro"><svg><use href="#shield"/></svg>No messages are sent. Use fictional data.</p>
+        <label id="opt" hidden><input type="checkbox" id="trace"> Export anonymous run steps to Future AGI</label>
+      </div>
+    </section>
+    <section class="card output">
+      <div class="bar cardhead"><h2>Deal brief</h2><span id="state" role="status"></span></div>
+      <div class="body">
+        <div id="summary" aria-live="polite"></div>
+        <aside id="context" hidden></aside>
+        <div id="terms"></div>
+        <p class="micro" id="hint">Select a quote to highlight its source.</p>
+        <button id="draft" class="accent wide">Review draft <svg><use href="#arrow"/></svg></button>
+        <details id="inspect"><summary><svg><use href="#chart"/></svg>Review steps</summary><ol id="steps"></ol><div id="status"></div></details>
+      </div>
+    </section>
+  </div>
+  <footer>DealSignal &nbsp; / &nbsp; Local prototype · Changes last until you reload this page.</footer>
+</main>
+<dialog id="compose"><form method="dialog"><button aria-label="Close" class="plain x"><svg><use href="#close"/></svg></button></form>
+  <small>HUMAN REVIEW</small><h2>Review your reply</h2>
+  <p>Check the source and edit the wording before copying. DealSignal cannot send email.</p>
+  <textarea id="body" aria-label="Draft reply" maxlength="5000"></textarea>
+  <label><input type="checkbox" id="approve"> I’ve checked the terms and wording.</label>
+  <button id="copy" class="primary wide" disabled>Copy reply</button>
+  <span id="copyStatus" role="status"></span>
+</dialog>
+<dialog id="help"><form method="dialog"><button aria-label="Close" class="plain x"><svg><use href="#close"/></svg></button></form>
+  <small>QUICK GUIDE</small><h2>Test a sponsorship offer</h2>
+  <ol><li>Open <b>Agency intro</b> and review the proposed introduction. Add the sample follow-up and analyze it. An unnamed client can still provide a brief.</li>
+  <li>If the tool misses an intermediary, choose <b>Agency or intermediary</b> and analyze again. This changes the questions in your draft. Warning checks always apply.</li>
+  <li>Try Northline. Click <b>$500</b> to find the source in the offer.</li>
+  <li>Choose <b>Add sample follow-up</b> for a fictional response. Choose <b>Analyze offer</b> to see which gaps close.</li>
+  <li>Compare Orbit’s two prices and Flash Prize’s credential request. Then try a new fictional offer.</li>
+  <li>Open <b>Review draft</b>, edit it and confirm before copying. A new edit requires a fresh check.</li></ol>
+  <p>A small local text classifier and English pattern checks can miss terms and flag harmless phrases. Review the original wording yourself. The tool cannot verify a sender.</p>
+</dialog>
+</body></html>

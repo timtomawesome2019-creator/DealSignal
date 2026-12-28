@@ -1,0 +1,16 @@
+{
+  "name": "dealsignal",
+  "private": true,
+  "version": "0.2.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node server.mts",
+    "test": "node --test test/reviewer.test.mjs test/memory.test.mjs",
+    "memory": "node memory-server.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-memory": "1.15.3"
+  }
+}

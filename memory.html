@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DealSignal | Creator memory</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5ef;color:#142e29;font:16px/1.5 system-ui;margin:6vh auto;padding:0 18px;max-width:760px}
+header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small{font-weight:700;letter-spacing:.09em;color:#40625c}h1{font-size:clamp(30px,6vw,46px);letter-spacing:-.045em;margin:28px 0 6px}
+main{background:white;border:1px solid #dae3d9;border-radius:22px;padding:24px;margin:24px 0}
+button,select{background:white;color:inherit;border:1px solid #bacac2;padding:11px 15px;font:600 15px system-ui;border-radius:11px;cursor:pointer}
+button:hover{background:#ecf4ea}button:disabled{opacity:.55}#offer{background:#115747;color:white;width:100%;padding:16px}
+#forget{color:#983921}section{border-top:1px solid #dde4dc;padding-top:20px;margin-top:20px;justify-content:flex-start}
+#reply{padding:22px;background:#edf5ed;border-radius:14px;font-size:19px}#reply[data-state=below]{background:#fff0d6}
+footer{font-size:14px;color:#4f645d}
+</style>
+<header><strong>DealSignal</strong><small>OMEGA MEMORY / LOCAL DEMO</small></header>
+<h1>Does this offer fit?</h1>
+Set a minimum, start a new chat and check the same fictional sponsorship. Switch creators to test whose minimum is remembered.
+<main>
+<nav><select id="creator" aria-label="Creator"><option value="A">Creator A</option><option value="B">Creator B</option></select>
+<button id="new">New chat</button></nav>
+<p id="minimum"></p>
+<p id="reply" role="status">Starting a chat…</p>
+<button id="offer">Check $450 offer</button>
+<section><button id="500">Set $500</button><button id="400">Set $400</button><button id="forget">Forget minimum</button></section>
+</main>
+<footer>Fictional profiles on one shared device. Only explicit settings write to Omega. Forget removes the active record without guaranteeing physical erasure. Stopping the server resets both profiles.</footer>
+<script>
+const el=id=>document.getElementById(id);
+let chat,number=0;
+async function send(action){
+  const controls=document.querySelectorAll("select,button");
+  controls.forEach(c=>c.disabled=true);
+  const creator=el("creator").value;
+  const reply=el("reply");
+  el("minimum").textContent="";
+  reply.textContent="Checking memory…";
+  reply.dataset.state="";
+  try{
+    const response=await fetch("/chat",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({creator,chat,action})});
+    if(!response.ok) throw Error();
+    const data=await response.json();
+    chat=data.chat;
+    if(action==="new") number++;
+    const minimum=data.minimum?"$"+data.minimum:"None";
+    el("minimum").textContent="Chat "+number+"  ·  Creator "+creator+"  ·  Saved minimum: "+minimum;
+    const ask="What minimum fee should I use?";
+    if(action==="offer"){
+      reply.dataset.state=data.result;
+      reply.textContent=data.result==="ask"?ask:data.result==="below"?
+        "$450 is $50 below your $500 minimum.":"$450 meets your $400 minimum.";
+    }else reply.textContent=data.minimum?"Ready to check the offer against "+minimum+".":
+      (action==="forget"?"Minimum removed. ":"")+ask;
+  }catch{reply.textContent="Could not read memory. Check the local server and start a new chat."}
+  finally{controls.forEach(c=>c.disabled=false)}
+}
+document.querySelectorAll("button").forEach(b=>b.onclick=()=>send(b.id));
+el("creator").onchange=()=>send("new");
+send("new");
+</script></html>
